@@ -442,6 +442,16 @@ a:focus-visible {
   font-weight: 600;
 }
 
+.product-card figcaption::after {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  content: "Preço: sob consulta";
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
 .collection-card h2 {
   margin-bottom: 0.5rem;
   font-family: var(--serif);
