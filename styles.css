@@ -430,9 +430,11 @@ a:focus-visible {
   gap: 0.35rem;
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
-  border-left: 3px solid var(--accent);
-  background: var(--paper-dark);
+  border: 1px solid rgba(8, 119, 109, 0.2);
+  border-left: 4px solid var(--teal);
+  background: linear-gradient(180deg, #a9cfc0 0%, #e7f2eb 100%);
   color: var(--muted);
+  box-shadow: 0 0.5rem 1.5rem rgba(8, 119, 109, 0.12);
 }
 
 .product-details p {
