@@ -80,3 +80,32 @@ setTimeout(() => {
     link.appendChild(image);
   });
 }, 0);
+
+const productCards = [...document.querySelectorAll(".product-card")];
+const categoryFilters = [...document.querySelectorAll(".category-filter")];
+const categoryEmpty = document.querySelector(".category-empty");
+
+productCards.forEach((card) => {
+  card.dataset.category = card.dataset.category || "croche";
+});
+
+categoryFilters.forEach((filterButton) => {
+  filterButton.addEventListener("click", () => {
+    const selectedCategory = filterButton.dataset.filter;
+    let visibleProducts = 0;
+
+    categoryFilters.forEach((button) => {
+      const isActive = button === filterButton;
+      button.classList.toggle("category-filter--active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    productCards.forEach((card) => {
+      const isVisible = selectedCategory === "all" || card.dataset.category === selectedCategory;
+      card.hidden = !isVisible;
+      if (isVisible) visibleProducts += 1;
+    });
+
+    if (categoryEmpty) categoryEmpty.hidden = visibleProducts > 0;
+  });
+});

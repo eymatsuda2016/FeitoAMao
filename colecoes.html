@@ -6,7 +6,7 @@
     <meta name="description" content="Amiga, vem conhecer nossas peças de crochê, tricô e lingerie artesanal feitas com muito carinho.">
     <meta name="theme-color" content="#fff8ed">
     <title>Coleções cheias de cor — Feito à Mão</title>
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles.css?v=15">
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -69,6 +69,13 @@
             <p><strong>Materiais e cores:</strong> a critério da cliente.</p>
             <p><strong>Prazo de produção:</strong> de 20 a 25 dias.</p>
           </aside>
+          <nav class="category-filters" aria-label="Filtrar produtos por categoria">
+            <button class="category-filter category-filter--active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="category-filter" type="button" data-filter="croche" aria-pressed="false">Crochê</button>
+            <button class="category-filter" type="button" data-filter="trico" aria-pressed="false">Tricô</button>
+            <button class="category-filter" type="button" data-filter="lingerie" aria-pressed="false">Lingerie</button>
+          </nav>
+          <p class="category-empty" hidden>Nenhuma peça cadastrada nesta categoria ainda.</p>
           <div class="product-gallery">
             <figure class="product-card">
               <img src="Img/BlusaEmCroche.jpeg" alt="Blusa de crochê feita à mão." loading="lazy" decoding="async">
