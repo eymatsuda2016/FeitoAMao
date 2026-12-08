@@ -109,3 +109,56 @@ categoryFilters.forEach((filterButton) => {
     if (categoryEmpty) categoryEmpty.hidden = visibleProducts > 0;
   });
 });
+
+const productLightbox = document.createElement("dialog");
+productLightbox.className = "product-lightbox";
+productLightbox.setAttribute("aria-labelledby", "product-lightbox-title");
+productLightbox.innerHTML = `
+  <button class="product-lightbox__close" type="button" aria-label="Fechar foto ampliada">&times;</button>
+  <div class="product-lightbox__content">
+    <img class="product-lightbox__image" alt="">
+    <div class="product-lightbox__details">
+      <p class="eyebrow">Detalhes da peça</p>
+      <h2 id="product-lightbox-title"></h2>
+      <p class="product-lightbox__price">Preço: sob consulta</p>
+      <a class="button product-lightbox__contact" target="_blank" rel="noopener noreferrer">Falar com a artesã no WhatsApp ↗</a>
+    </div>
+  </div>
+`;
+document.body.appendChild(productLightbox);
+
+const lightboxImage = productLightbox.querySelector(".product-lightbox__image");
+const lightboxTitle = productLightbox.querySelector("#product-lightbox-title");
+const lightboxContact = productLightbox.querySelector(".product-lightbox__contact");
+
+document.querySelectorAll(".product-card img").forEach((image) => {
+  image.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const productCard = image.closest(".product-card");
+    const productLink = image.closest("a");
+    const productName = productCard?.querySelector("figcaption")?.textContent
+      .replace("Preço: sob consulta", "")
+      .trim();
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightboxTitle.textContent = productName;
+    const whatsappBase = productLink?.href.split("?")[0];
+    const whatsappNumber = whatsappBase?.split("/").pop();
+    const whatsappMessage = encodeURIComponent(`Tenho interesse em: ${productName}`);
+    lightboxContact.href = whatsappNumber
+      ? `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`
+      : "contato.html";
+    productLightbox.showModal();
+  });
+});
+
+productLightbox.querySelector(".product-lightbox__close").addEventListener("click", () => {
+  productLightbox.close();
+});
+
+productLightbox.addEventListener("click", (event) => {
+  if (event.target === productLightbox) productLightbox.close();
+});
