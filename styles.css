@@ -1018,6 +1018,31 @@ h2 span {
   color: var(--muted);
 }
 
+.testimonial-empty__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.testimonial-empty__link:hover {
+  transform: translateY(-2px);
+  background: #066f66;
+  box-shadow: 0 0.5rem 1rem rgba(8, 119, 109, 0.2);
+}
+
+.testimonial-empty__link:focus-visible {
+  outline: 3px solid rgba(8, 119, 109, 0.35);
+  outline-offset: 3px;
+}
+
 .testimonial-empty__mark {
   position: absolute;
   top: -1.4rem;
