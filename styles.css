@@ -1071,6 +1071,31 @@ h2 span {
   font-size: 0.8rem;
 }
 
+.contact-card__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.contact-card__socials a {
+  color: var(--teal);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.contact-card__socials a:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.contact-card__socials a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
 .wordmark--footer .wordmark__name {
   font-size: 1.3rem;
 }
