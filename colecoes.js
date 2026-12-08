@@ -30,6 +30,8 @@ const artisanByPhoto = {
   "CamisaDeCroche.jpeg": { name: "Tomiko", phone: "5543998256103" },
   "SacolinhaParaPapelHigienico.jpeg": { name: "Tomiko", phone: "5543998256103" },
   "Camisa Branca Feminina Branca.jpeg": { name: "Tomiko", phone: "5543998256103" },
+  "Camisa Branca com Botoes.jpeg": { name: "Tomiko", phone: "5543998256103" },
+  "Colete Em Croche Cor Cru Pelo de Gato.jpeg": { name: "Tomiko", phone: "5543998256103" },
   "JogoDeBanheiroAzul.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "JogodeBanheiroCroche.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "JogoDeCozinha3PecasVermelho.jpeg": { name: "Maria Angela", phone: "5543998410806" },
@@ -40,6 +42,7 @@ const artisanByPhoto = {
   "JogodeCozinhaTunisianoAzul.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "TapetesEmDuasPecasAmareloECru.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "TapetesEmDuasPecasCrucomVerde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
+  "Tapete Cor Cru com Faixa Verde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "Jogo de Tapete 3 Pecas Verde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "Jogo de Tapete 3 Pecas Vermelho.jpeg": { name: "Maria Angela", phone: "5543998410806" }
 };
@@ -89,7 +92,10 @@ const newPhotoNames = new Set([
   "Jogo de Tapete 3 Pecas Vermelho.jpeg",
   "SacolinhaParaPapelHigienico.jpeg",
   "SacolinhaParaPastaDeDente.jpeg",
-  "Camisa Branca Feminina Branca.jpeg"
+  "Camisa Branca Feminina Branca.jpeg",
+  "Camisa Branca com Botoes.jpeg",
+  "Colete Em Croche Cor Cru Pelo de Gato.jpeg",
+  "Tapete Cor Cru com Faixa Verde.jpeg"
 ]);
 
 productCards.forEach((card) => {
