@@ -552,6 +552,15 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+.product-card__availability {
+  display: block;
+  padding: 0 1rem 1rem;
+  color: var(--teal);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .product-details {
   display: grid;
   gap: 0.35rem;

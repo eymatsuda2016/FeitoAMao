@@ -95,6 +95,11 @@ const newPhotoNames = new Set([
 productCards.forEach((card) => {
   card.dataset.category = card.dataset.category || "croche";
 
+  const availability = document.createElement("span");
+  availability.className = "product-card__availability";
+  availability.textContent = "Sob encomenda";
+  card.appendChild(availability);
+
   const photoName = card.querySelector("img")?.getAttribute("src")?.split("/").pop();
   if (!newPhotoNames.has(photoName)) return;
 
