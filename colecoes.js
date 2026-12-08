@@ -84,9 +84,26 @@ setTimeout(() => {
 const productCards = [...document.querySelectorAll(".product-card")];
 const categoryFilters = [...document.querySelectorAll(".category-filter")];
 const categoryEmpty = document.querySelector(".category-empty");
+const newPhotoNames = new Set([
+  "Jogo de Tapete 3 Pecas Verde.jpeg",
+  "Jogo de Tapete 3 Pecas Vermelho.jpeg",
+  "SacolinhaParaPapelHigienico.jpeg",
+  "SacolinhaParaPastaDeDente.jpeg",
+  "Camisa Branca Feminina Branca.jpeg"
+]);
 
 productCards.forEach((card) => {
   card.dataset.category = card.dataset.category || "croche";
+
+  const photoName = card.querySelector("img")?.getAttribute("src")?.split("/").pop();
+  if (!newPhotoNames.has(photoName)) return;
+
+  card.dataset.new = "true";
+  card.classList.add("product-card--new");
+  const badge = document.createElement("span");
+  badge.className = "product-card__badge";
+  badge.textContent = "Novidade";
+  card.prepend(badge);
 });
 
 categoryFilters.forEach((filterButton) => {
@@ -101,7 +118,11 @@ categoryFilters.forEach((filterButton) => {
     });
 
     productCards.forEach((card) => {
-      const isVisible = selectedCategory === "all" || card.dataset.category === selectedCategory;
+      const isVisible = selectedCategory === "all"
+        ? true
+        : selectedCategory === "novidades"
+          ? card.dataset.new === "true"
+          : card.dataset.category === selectedCategory;
       card.hidden = !isVisible;
       if (isVisible) visibleProducts += 1;
     });
