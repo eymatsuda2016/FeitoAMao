@@ -42,7 +42,7 @@ const artisanByPhoto = {
   "JogodeCozinhaTunisianoAzul.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "TapetesEmDuasPecasAmareloECru.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "TapetesEmDuasPecasCrucomVerde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
-  "Tapete Cor Cru com Faixa Verde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
+  "Tapete Cor Cru com Faixa Verde.jpeg": { name: "Tomiko", phone: "5543998256103" },
   "Jogo de Tapete 3 Pecas Verde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "Jogo de Tapete 3 Pecas Vermelho.jpeg": { name: "Maria Angela", phone: "5543998410806" }
 };
