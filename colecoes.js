@@ -43,12 +43,14 @@ const artisanByPhoto = {
   "TapetesEmDuasPecasAmareloECru.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "TapetesEmDuasPecasCrucomVerde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "Tapete Cor Cru com Faixa Verde.jpeg": { name: "Tomiko", phone: "5543998256103" },
+  "Tapete com Barbante Cru Com Faixa Verde .jpeg": { name: "Tomiko", phone: "5543998256103" },
+  "Tapete Roxo com 2 Flores.jpeg": { name: "Tomiko", phone: "5543998256103" },
   "Jogo de Tapete 3 Pecas Verde.jpeg": { name: "Maria Angela", phone: "5543998410806" },
   "Jogo de Tapete 3 Pecas Vermelho.jpeg": { name: "Maria Angela", phone: "5543998410806" }
 };
 
 document.querySelectorAll(".product-card img").forEach((image) => {
-  const photoName = image.getAttribute("src").split("/").pop();
+  const photoName = decodeURIComponent(image.getAttribute("src").split("/").pop());
   const artisan = artisanByPhoto[photoName];
 
   if (!artisan) return;
@@ -69,7 +71,7 @@ setTimeout(() => {
   document.querySelectorAll(".product-card img").forEach((image) => {
     if (image.parentElement?.tagName === "A") return;
 
-    const photoName = image.getAttribute("src").split("/").pop();
+    const photoName = decodeURIComponent(image.getAttribute("src").split("/").pop());
     const artisan = artisanByPhoto[photoName];
     if (!artisan) return;
 
@@ -95,7 +97,9 @@ const newPhotoNames = new Set([
   "Camisa Branca Feminina Branca.jpeg",
   "Camisa Branca com Botoes.jpeg",
   "Colete Em Croche Cor Cru Pelo de Gato.jpeg",
-  "Tapete Cor Cru com Faixa Verde.jpeg"
+  "Tapete Cor Cru com Faixa Verde.jpeg",
+  "Tapete com Barbante Cru Com Faixa Verde .jpeg",
+  "Tapete Roxo com 2 Flores.jpeg"
 ]);
 
 productCards.forEach((card) => {
@@ -106,7 +110,7 @@ productCards.forEach((card) => {
   availability.textContent = "Sob encomenda";
   card.appendChild(availability);
 
-  const photoName = card.querySelector("img")?.getAttribute("src")?.split("/").pop();
+  const photoName = decodeURIComponent(card.querySelector("img")?.getAttribute("src")?.split("/").pop() || "");
   if (!newPhotoNames.has(photoName)) return;
 
   card.dataset.new = "true";
